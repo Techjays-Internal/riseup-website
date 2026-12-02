@@ -51,7 +51,7 @@ export const FACTS = [
   { value: '3', label: 'weeks, 30 Nov to 19 Dec' },
   { value: '6', label: 'tracks, from Engineering to Business' },
   { value: 'Fri', label: 'one submission each, closing at 23:59 IST' },
-  { value: 'Sat', label: 'show and tell, every week' },
+  { value: 'Sat', label: 'show and tell and the leaderboard, every week' },
 ];
 
 /** What happens when someone runs bootcamp-submit. A real sequence, so it's numbered. */
@@ -60,7 +60,7 @@ export const PIPELINE = [
   { title: 'Freeze', body: 'The snapshot goes to a submission branch that can’t be changed. One submission per person per week.' },
   { title: 'Evaluate', body: 'Claude Code checks your project against this week’s criteria on your own machine, and runs it where it can.' },
   { title: 'Score', body: 'Every point needs evidence. You see your score, the reason for each item and one thing to improve.' },
-  { title: 'Review', body: 'Facilitators re-run the top submissions, settle close calls and add the lead’s review before publishing.' },
+  { title: 'Review', body: 'Facilitators re-run the top submissions, settle close calls and add the lead’s review. The leaderboard is published on Saturday.' },
 ];
 
 export const COMMANDS = [
@@ -84,7 +84,7 @@ export const FAQ = [
   },
   {
     q: 'How is the leaderboard decided?',
-    a: 'Facilitators re-run the top submissions several times, compare close calls side by side, and add the lead’s review. A week’s leaderboard appears here only after that review is approved.',
+    a: 'Facilitators re-run the top submissions several times, compare close calls side by side, and add the lead’s review. A week’s leaderboard is published here on Saturday, once that review is approved.',
   },
   {
     q: 'The evaluation was interrupted. Is my submission lost?',

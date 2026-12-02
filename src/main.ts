@@ -213,10 +213,12 @@ window.addEventListener('resize', onScroll);
 
 function leaderboardEmptyMessage() {
   const { week, state } = currentWeek(Date.now());
-  if (week && (state === 'open' || state === 'upcoming')) {
-    return `Week ${week.number}’s leaderboard goes up after submissions close on ${fmtIST(week.closes_at)} and the scores are reviewed.`;
+  if (week && state !== 'done') {
+    const day = showDay(week);
+    const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+    return `Week ${week.number}’s leaderboard will be published ${day === today ? 'today' : `on ${fmtDate(day)}`}.`;
   }
-  return 'Each week’s leaderboard goes up here once the scores are reviewed.';
+  return 'Each week’s leaderboard is published here on Saturday.';
 }
 
 function renderAll() {
