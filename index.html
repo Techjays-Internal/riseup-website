@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rise Up 2027</title>
+    <meta name="description" content="Techjays' three-week AI bootcamp. Build something real every week, submit it on Friday, and see where you stand." />
+    <meta name="theme-color" content="#0b0c3b" />
+    <meta property="og:title" content="Rise Up 2027" />
+    <meta property="og:description" content="Three weeks, six tracks, one submission every Friday." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav" id="nav">
+      <a class="nav-name" href="#top">Rise Up 2027</a>
+      <nav aria-label="Sections">
+        <a href="#schedule">Schedule</a>
+        <a href="#how">How it works</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#faq">Questions</a>
+        <a href="#download">Download</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="hero-pin" id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <canvas class="hero-canvas" aria-hidden="true"></canvas>
+          <div class="hero-meta">
+            <p>A Techjays bootcamp</p>
+            <p id="hero-dates">30 Nov to 19 Dec</p>
+          </div>
+          <h1 class="hero-title" id="hero-title">
+            <span class="visually-hidden">Rise Up 2027</span>
+            <span class="fit" id="hero-fit" aria-hidden="true">RISE UP</span>
+          </h1>
+          <div class="hero-foot" id="hero-foot">
+            <p class="hero-lede">Three weeks, six tracks. Build something real every week, submit it on Friday, and see where you stand.</p>
+            <div class="status" id="status" role="status" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text">Loading this week’s schedule</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-light" href="#schedule">See the schedule</a>
+              <a class="btn btn-line" href="#leaderboard">Leaderboard</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="band intro" aria-labelledby="intro-title">
+        <div class="wrap">
+          <div class="intro-grid">
+            <h2 id="intro-title">Three weeks to go from using AI to building with it.</h2>
+            <p>Pick your track and ship something real every Friday. Each submission is scored on what it actually does for the problem, not on how big it is, and every point is backed by evidence from your work.</p>
+          </div>
+          <dl class="facts" id="facts"></dl>
+        </div>
+      </section>
+
+      <section class="band band-alt" id="schedule" aria-labelledby="schedule-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="schedule-title">Schedule</h2>
+            <p>One theme a week for every track. Submissions open Monday at 09:00 IST and close Friday at 23:59 IST. Saturday is show and tell.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="schedule" id="schedule-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="how-title">How it works</h2>
+            <p>Run bootcamp-submit in your project folder before Friday’s deadline, then show your work at Saturday’s show and tell. Here is what happens to your submission.</p>
+          </div>
+          <ol class="pipeline" id="pipeline"></ol>
+          <div class="how-grid">
+            <div class="commands">
+              <h3>Commands</h3>
+              <dl id="commands"></dl>
+            </div>
+            <figure class="terminal" aria-label="Example bootcamp-submit session">
+              <div class="terminal-bar">
+                <span></span><span></span><span></span>
+                <figcaption>~/projects/support-agent</figcaption>
+                <button class="terminal-replay" type="button" id="replay">Replay</button>
+              </div>
+              <pre class="terminal-body" id="terminal"></pre>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band-dark" id="leaderboard" aria-labelledby="board-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="board-title">Leaderboard</h2>
+            <p>Published after facilitators re-run the top submissions and the leads review them. Scores are out of 100.</p>
+          </div>
+          <div class="board-controls">
+            <div class="seg" role="tablist" aria-label="Week" id="week-tabs"></div>
+            <div class="seg" role="tablist" aria-label="Track" id="stream-tabs"></div>
+          </div>
+          <div id="board-body" class="board-body" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="band" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq-grid">
+          <h2 id="faq-title">Questions</h2>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </section>
+
+      <section class="download" id="download" aria-labelledby="download-title">
+        <div class="wrap download-inner">
+          <h2 id="download-title">Download <span class="nowrap">bootcamp-submit</span></h2>
+          <p class="download-note" id="download-note">Run it from your project folder when you’re ready to submit.</p>
+          <div class="download-actions" id="download-actions"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p class="footer-name">Rise Up 2027</p>
+        <p>Techjays’ internal bootcamp. Stuck? Ask in the bootcamp chat, or run <code>bootcamp-submit --debug</code> and send the output to a facilitator.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

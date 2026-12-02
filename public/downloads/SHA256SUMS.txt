@@ -1,0 +1,4 @@
+c5b49e3f4829300f9a5bf5232de07a1251fc42969a0b1b39b7cb01e57f6096e6  bootcamp-submit-macos.zip
+a4a06bbdcd42e18206804e4cc19909b6677c06413aca138b6a2782a74d792a9b  bootcamp-submit-windows-x64.zip
+160103fc9eb0c6745671dfb68147e08cdb7793479695c018eef4bdfd1bd41af7  bootcamp-submit-linux-x64.zip
+e48847e7bb2ae5bc044a953e571ab423af1579d11be0229487bcaa2b047d12d7  bootcamp-submit-linux-arm64.zip
