@@ -11,7 +11,7 @@ const SCRIPT: Line[] = [
   { k: 'out', text: '  ✓ git can push to Techjays-Internal/RiseUp2027', cls: 'ok' },
   { k: 'out', text: '' },
   { k: 'out', text: '  GitHub   your-login' },
-  { k: 'out', text: '  Stream   Engineering' },
+  { k: 'out', text: '  Stream   Dev' },
   { k: 'out', text: '  Week     1 · closes Fri 4 Dec, 23:59 IST' },
   { k: 'out', text: '  Project  ~/projects/support-agent · 42 files' },
   { k: 'out', text: '' },

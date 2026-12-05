@@ -31,7 +31,7 @@ export const DEFAULT_WEEKS: Week[] = [
 
 
 export const TRACKS: Track[] = [
-  { id: 'engineering', name: 'Engineering', weeks: ['Agent frameworks', 'The agent harness', 'Evals'] },
+  { id: 'engineering', name: 'Dev', weeks: ['Agent frameworks', 'The agent harness', 'Evals'] },
   { id: 'qa', name: 'QA', weeks: ['AI-driven test automation', 'Evals for AI agents and the go-live sign-off', 'Responsible AI and security testing'] },
   { id: 'devops', name: 'DevOps', weeks: ['Context-aware infrastructure delivery', 'LLMOps: open models on our own infrastructure', 'AgenticOps: AI-assisted operations'] },
   { id: 'product-design', name: 'Product & Design', weeks: ['The AI tools landscape and dataset creation', 'Acceptance criteria and evaluation strategy', 'Economics, metrics and dashboards'] },
@@ -49,7 +49,7 @@ export const DOWNLOADS: { key: 'macos' | 'windows' | 'linux_x64' | 'linux_arm64'
 
 export const FACTS = [
   { value: '3', label: 'weeks, 30 Nov to 19 Dec' },
-  { value: '6', label: 'tracks, from Engineering to Business' },
+  { value: '6', label: 'tracks, from Dev to Business' },
   { value: 'Fri', label: 'one submission each, closing at 23:59 IST' },
   { value: 'Sat', label: 'show and tell and the leaderboard, every week' },
 ];
