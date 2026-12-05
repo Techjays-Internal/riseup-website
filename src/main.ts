@@ -59,9 +59,13 @@ setTimeout(() => document.body.classList.add('is-settled'), 1700);
 
 type State = 'upcoming' | 'open' | 'showtell' | 'closed' | 'done';
 
-/** The week's Saturday show and tell (YYYY-MM-DD, IST); the day after the deadline if the Sheet has none. */
-const showDay = (w: Week) =>
-  w.show_and_tell || new Date(Date.parse(w.closes_at) + (330 + 24 * 60) * 60000).toISOString().slice(0, 10);
+/** The week's show and tell (YYYY-MM-DD, IST); if the Sheet has none, the first Saturday on or after the deadline. */
+const showDay = (w: Week) => {
+  if (w.show_and_tell) return w.show_and_tell;
+  const ist = new Date(Date.parse(w.closes_at) + 330 * 60000);
+  ist.setUTCDate(ist.getUTCDate() + ((6 - ist.getUTCDay() + 7) % 7));
+  return ist.toISOString().slice(0, 10);
+};
 /** A week is over at the end of its show and tell day. */
 const weekEnd = (w: Week) => Date.parse(`${showDay(w)}T23:59:59+05:30`);
 
