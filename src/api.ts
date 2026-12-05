@@ -1,6 +1,6 @@
 import type { Week } from './content';
 
-export interface Entry { rank: number; github_login: string; score: number }
+export interface Entry { rank: number; github_login: string; framework: string }
 export interface StreamBoard { stream_id: string; display_name: string; entries: Entry[] }
 export interface WeekBoard { week: number; published_at: string; streams: StreamBoard[] }
 

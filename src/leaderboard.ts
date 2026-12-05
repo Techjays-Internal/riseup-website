@@ -1,32 +1,25 @@
 import type { StreamBoard, WeekBoard } from './api';
 import { el, fmtIST, tabs } from './dom';
 
-const avatarUrl = (login: string) => `https://github.com/${encodeURIComponent(login)}.png?size=64`;
-
-function avatar(login: string) {
-  const img = el('img', { class: 'avatar', src: avatarUrl(login), alt: '', loading: 'lazy', width: 32, height: 32 });
-  img.addEventListener('error', () => {
-    img.replaceWith(el('span', { class: 'avatar avatar-fallback', 'aria-hidden': 'true' }, login.slice(0, 2).toUpperCase()));
-  }, { once: true });
-  return img;
-}
-
+/**
+ * Position, GitHub login and, where the track has one, the agent framework.
+ * Scores are never public. A board where nobody has a framework drops that column.
+ */
 function table(board: StreamBoard) {
-  const clamp = (n: number) => Math.max(0, Math.min(100, n));
+  const withFramework = board.entries.some((e) => e.framework);
   return el('table', { class: 'ranks' },
     el('caption', { class: 'visually-hidden' }, `${board.display_name} leaderboard`),
     el('thead', {}, el('tr', {},
       el('th', { scope: 'col', class: 'col-rank' }, 'Rank'),
       el('th', { scope: 'col' }, 'Participant'),
-      el('th', { scope: 'col', class: 'col-bar' }, el('span', { class: 'visually-hidden' }, 'Score bar')),
-      el('th', { scope: 'col', class: 'col-score' }, 'Score'))),
-    el('tbody', {}, ...board.entries.map((e) =>
-      el('tr', { class: e.rank <= 3 ? `is-top is-${e.rank}` : '' },
-        el('td', { class: 'col-rank' }, String(e.rank)),
-        el('td', {}, el('a', { class: 'who', href: `https://github.com/${encodeURIComponent(e.github_login)}`, target: '_blank', rel: 'noopener' },
-          avatar(e.github_login), el('span', {}, e.github_login))),
-        el('td', { class: 'col-bar', 'aria-hidden': 'true' }, el('span', { class: 'bar' }, el('span', { style: `width:${clamp(e.score)}%` }))),
-        el('td', { class: 'col-score' }, String(e.score))))));
+      withFramework && el('th', { scope: 'col', class: 'col-fw' }, 'Framework'))),
+    el('tbody', {}, ...board.entries.map((e, i) =>
+      el('tr', { class: e.rank <= 3 ? `is-top is-${e.rank}` : '', style: `--i:${i}` },
+        el('td', { class: 'col-rank' }, String(e.rank).padStart(2, '0')),
+        el('td', {}, el('a', { class: 'who', href: `https://github.com/${encodeURIComponent(e.github_login)}`, target: '_blank', rel: 'noopener' }, e.github_login)),
+        withFramework && el('td', { class: 'col-fw' }, e.framework
+          ? el('span', { class: 'fw' }, e.framework)
+          : el('span', { class: 'fw-none', 'aria-label': 'Not recorded' }, '—'))))));
 }
 
 export function renderLeaderboard(
@@ -62,7 +55,7 @@ export function renderLeaderboard(
   streamTabs.hidden = boards.every((b) => b.streams.length < 2);
 }
 
-/** Score bars grow once, the first time the board scrolls into view. */
+/** Rows rise in once, the first time the board scrolls into view. */
 let revealed = false;
 function revealOnView(node: HTMLElement) {
   if (revealed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

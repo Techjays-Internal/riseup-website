@@ -35,7 +35,7 @@ export const TRACKS: Track[] = [
   { id: 'qa', name: 'QA', weeks: ['AI-driven test automation', 'Evals for AI agents and the go-live sign-off', 'Responsible AI and security testing'] },
   { id: 'devops', name: 'DevOps', weeks: ['Context-aware infrastructure delivery', 'LLMOps: open models on our own infrastructure', 'AgenticOps: AI-assisted operations'] },
   { id: 'product-design', name: 'Product & Design', weeks: ['The AI tools landscape and dataset creation', 'Acceptance criteria and evaluation strategy', 'Economics, metrics and dashboards'] },
-  { id: 'project-management', name: 'Project Management', weeks: ['Unify: one standard set of reports for every project', 'Anticipate: spot risks and challenges early', 'Allocate: the right people on the right projects'] },
+  { id: 'project-management', name: 'Project Management', weeks: ['Commercial margin, unit economics and scope defence', 'Client signals and negotiation readiness', 'Delivery playbooks and knowledge transfer'] },
   { id: 'business', name: 'Business', weeks: ['Learn the tech well enough to sell it', 'Sell: pitch, demo and learn from every deal', 'Operate: run accounts from one system'] },
 ];
 

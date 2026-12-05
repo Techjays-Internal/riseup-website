@@ -20,10 +20,11 @@ The endpoint never returns anything from `submissions`, `instructions`, a `ranki
 Nothing appears on the site until you approve it:
 
 1. Run `bin/bootcamp-admin rank --week N …` as usual. It writes the `ranking-week-N` tab.
-2. Fill in `lead_score` if you're using the lead review. The public score is `combined` when it's filled in, otherwise `central_pct`.
-3. To keep someone off the public board, add a `hide_public` column to `ranking-week-N` and set their row to `TRUE`.
-4. In the Sheet, choose **Bootcamp → Publish leaderboard…**, enter the week, and check the preview. It lists exactly what will be public: rank, GitHub login and score, top `leaderboard_top` per track (config key, default 10). Click **OK** to publish.
-5. The site picks it up within 5 minutes (publishing clears the cache, so usually at once).
+2. Scores are never public. The board follows the tab's `rank` column; if the lead's review changes the order, renumber `rank`.
+3. To keep someone off the public board, add a `hide_public` column to `ranking-week-N` and set their row to `TRUE`. Positions are renumbered after hidden rows are removed, so nobody shares one.
+4. The framework column comes from what the evaluator recorded for the submission. To correct one, add a `framework` column to `ranking-week-N` and fill in that row. A track where nobody has a framework shows no framework column.
+5. In the Sheet, choose **Bootcamp → Publish leaderboard…**, enter the week, and check the preview. It lists exactly what will be public: position, GitHub login and framework, top `leaderboard_top` per track (config key, default 10). Click **OK** to publish.
+6. The site picks it up within 5 minutes (publishing clears the cache, so usually at once).
 
 To take a week down, use **Bootcamp → Unpublish leaderboard…**. Publishing a week again replaces its rows.
 
@@ -70,7 +71,7 @@ The web app URL comes from the repository variable `VITE_API_URL` (Settings → 
 | `src/main.ts` | Countdown, schedule table, download section, data loading |
 | `src/sun.ts` | Hero sky: physically based atmospheric scattering (Rayleigh, Mie, ozone). The sun rises behind the wordmark's silhouette as you scroll. Rendered on demand, not every frame. |
 | `src/terminal.ts` | The replayed `bootcamp-submit` session |
-| `src/leaderboard.ts` | Ranked table per week and track |
+| `src/leaderboard.ts` | Rank, GitHub login and framework per week and track (no scores, no avatars) |
 | `src/api.ts` | Fetches `?action=site` |
 | `.github/workflows/pages.yml` | Build and deploy to GitHub Pages |
 
